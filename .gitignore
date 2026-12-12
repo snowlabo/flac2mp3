@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+ffmpeg
+ffmpeg.zip
+icon.iconset/
+icon.icns
+*.spec.bak
+.DS_Store
