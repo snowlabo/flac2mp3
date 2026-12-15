@@ -215,7 +215,16 @@ def convert_one(ffmpeg, src, dst, encoding_args):
     base = [ffmpeg, "-y", "-v", "error", "-i", str(src)]
     tail = ["-c:a", "libmp3lame", *encoding_args,
             "-id3v2_version", "3", "-map_metadata", "0", str(dst)]
-    cmd = base + ["-map", "0:a", "-map", "0:v?", "-c:v", "copy"] + tail
+    # Re-encode cover art as plain JPEG instead of copying it: some
+    # source covers carry EXIF/Photoshop metadata that Apple Music
+    # refuses to display. Clearing the stream title keeps the APIC
+    # description empty, and comment="Cover (front)" makes ffmpeg
+    # write picture type 3 (front cover).
+    cmd = base + ["-map", "0:a", "-map", "0:v?",
+                  "-c:v", "mjpeg", "-q:v", "2",
+                  "-metadata:s:v", "title=",
+                  "-metadata:s:v", "comment=Cover (front)",
+                  "-disposition:v", "attached_pic"] + tail
     result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
         # Retry without cover art (some FLACs have incompatible pictures)
@@ -335,7 +344,7 @@ class App(tk.Tk):
     def show_about(self):
         messagebox.showinfo(
             "FLAC2MP3 について",
-            "FLAC2MP3 1.0.0\n\n"
+            "FLAC2MP3 1.0.1\n\n"
             "FLAC / WAV / ALAC を、タグとジャケットを保ったまま\n"
             "MP3に変換するシンプルなアプリです。",
         )

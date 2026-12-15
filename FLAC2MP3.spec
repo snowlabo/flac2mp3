@@ -48,10 +48,10 @@ app = BUNDLE(
     name="FLAC2MP3.app",
     icon="icon.icns",
     bundle_identifier="com.ntty.flac2mp3",
-    version="1.0.0",
+    version="1.0.1",
     info_plist={
-        "CFBundleShortVersionString": "1.0.0",
-        "CFBundleVersion": "1.0.0",
+        "CFBundleShortVersionString": "1.0.1",
+        "CFBundleVersion": "1.0.1",
         "NSHighResolutionCapable": True,
     },
 )
